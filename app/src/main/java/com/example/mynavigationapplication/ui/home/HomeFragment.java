@@ -1,101 +1,95 @@
 package com.example.mynavigationapplication.ui.home;
 
-import android.app.AlertDialog;
-import android.database.Cursor;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
-import android.widget.EditText;
 import android.widget.Toast;
+
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
-import androidx.recyclerview.widget.LinearLayoutManager;
+
 import com.example.mynavigationapplication.R;
-import com.example.mynavigationapplication.adapter.TaskAdapter;
+import com.example.mynavigationapplication.adapter.TaskPagerAdapter;
 import com.example.mynavigationapplication.data.DatabaseHelper;
 import com.example.mynavigationapplication.databinding.FragmentHomeBinding;
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.tabs.TabLayoutMediator;
+import com.google.android.material.textfield.TextInputEditText;
 
 public class HomeFragment extends Fragment {
 
     private FragmentHomeBinding binding;
+    private TaskPagerAdapter adapter;
     private DatabaseHelper dbHelper;
-    private TaskAdapter adapter;
 
-    public View onCreateView(@NonNull LayoutInflater inflater,
-                             ViewGroup container, Bundle savedInstanceState) {
-
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         binding = FragmentHomeBinding.inflate(inflater, container, false);
-        View root = binding.getRoot();
+        dbHelper = new DatabaseHelper(requireContext());
+        return binding.getRoot();
+    }
 
-        // 1. Initialize SQLite Helper
-        dbHelper = new DatabaseHelper(getContext());
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
 
-        // 2. Setup RecyclerView
-        binding.recyclerViewTasks.setLayoutManager(new LinearLayoutManager(getContext()));
+        adapter = new TaskPagerAdapter(this);
+        binding.viewPager.setAdapter(adapter);
 
-        // 3. Load initial data
-        refreshTaskList();
+        new TabLayoutMediator(binding.tabLayout, binding.viewPager, (tab, position) -> {
+            switch (position) {
+                case 0: tab.setText("All"); break;
+                case 1: tab.setText("Pending"); break;
+                case 2: tab.setText("Completed"); break;
+            }
+        }).attach();
 
-        // 4. Setup Floating Action Button (FAB) to add tasks
-        // Ensure you have a FAB in your layout with id: fab_add_task
+        // FAB triggers the upgraded Dialog
         binding.fabAddTask.setOnClickListener(v -> showAddTaskDialog());
-
-        return root;
     }
 
-    /**
-     * Fetches fresh data from SQLite and updates the RecyclerView
-     */
-    private void refreshTaskList() {
-        Cursor cursor = dbHelper.getAllTasks();
-        if (adapter == null) {
-            adapter = new TaskAdapter(getContext(), cursor);
-            binding.recyclerViewTasks.setAdapter(adapter);
-        } else {
-            adapter.swapCursor(cursor);
-        }
-    }
-
-    /**
-     * Shows the Dark Blue themed dialog to input a new task
-     */
     private void showAddTaskDialog() {
-        AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
-        LayoutInflater inflater = getLayoutInflater();
+        View dialogView = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_add_task, null);
 
-        // Ensure you created res/layout/dialog_add_task.xml
-        View dialogView = inflater.inflate(R.layout.dialog_add_task, null);
+        AlertDialog.Builder builder = new AlertDialog.Builder(requireContext());
         builder.setView(dialogView);
-
-        EditText etTitle = dialogView.findViewById(R.id.et_task_title);
-        Button btnSave = dialogView.findViewById(R.id.btn_save_task);
-
         AlertDialog dialog = builder.create();
 
-        // Make dialog background transparent to show rounded corners of the card
         if (dialog.getWindow() != null) {
             dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
         }
 
+        TextInputEditText etTitle = dialogView.findViewById(R.id.et_task_title);
+        MaterialButton btnSave = dialogView.findViewById(R.id.btn_save_task);
+
         btnSave.setOnClickListener(v -> {
             String title = etTitle.getText().toString().trim();
+
             if (!title.isEmpty()) {
-                long result = dbHelper.addTask(title, "No description");
-                if (result != -1) {
-                    Toast.makeText(getContext(), "Task Added!", Toast.LENGTH_SHORT).show();
-                    refreshTaskList(); // Refresh the list immediately
+                // Call the new method we added to DatabaseHelper
+                long id = dbHelper.insertTask(title, "", 0);
+
+                if (id != -1) {
+                    Toast.makeText(getContext(), "Task created!", Toast.LENGTH_SHORT).show();
+                    refreshAllPages();
                     dialog.dismiss();
-                } else {
-                    Toast.makeText(getContext(), "Failed to save task", Toast.LENGTH_SHORT).show();
                 }
             } else {
-                etTitle.setError("Title required");
+                etTitle.setError("Title is required");
             }
         });
 
         dialog.show();
+    }
+
+    public void refreshAllPages() {
+        if (binding != null && binding.viewPager != null) {
+            adapter = new TaskPagerAdapter(this);
+            binding.viewPager.setAdapter(adapter);
+        }
     }
 
     @Override

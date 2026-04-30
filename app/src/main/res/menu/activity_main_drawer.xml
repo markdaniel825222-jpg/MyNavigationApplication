@@ -1,7 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <group android:checkableBehavior="single">
-        <item android:id="@+id/nav_home" android:title="All Tasks" android:icon="@android:drawable/ic_menu_today"/>
-        <item android:id="@+id/nav_gallery" android:title="Completed" android:icon="@android:drawable/checkbox_on_background"/>
-        <item android:id="@+id/nav_slideshow" android:title="Pending" android:icon="@android:drawable/ic_menu_recent_history"/>
+        <item
+            android:id="@+id/nav_home"
+            android:icon="@drawable/ic_menu_home"
+            android:title="All Tasks" />
+        <item
+            android:id="@+id/nav_completed"
+            android:icon="@android:drawable/checkbox_on_background"
+            android:title="Completed" />
+        <item
+            android:id="@+id/nav_pending"
+            android:icon="@android:drawable/ic_menu_recent_history"
+            android:title="Pending" />
+        <item
+            android:id="@+id/nav_settings"
+            android:icon="@drawable/ic_menu_settings"
+            android:title="Settings" />
     </group>
 </menu>

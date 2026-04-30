@@ -4,30 +4,33 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#101D33"
-    android:padding="16dp">
+    android:background="@color/primary_bg"
+    android:padding="20dp">
 
     <TextView
         android:id="@+id/settings_title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Settings"
-        android:textColor="#FFFFFF"
-        android:textSize="26sp"
-        android:textStyle="bold"
+        android:textColor="@color/text_main"
+        android:textSize="28sp"
+        android:fontFamily="sans-serif-medium"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
+    <!-- Interactive Profile Card -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/profile_card"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
-        app:cardBackgroundColor="#1B2B48"
-        app:cardCornerRadius="16dp"
+        app:cardBackgroundColor="@color/card_bg"
+        app:cardCornerRadius="20dp"
         app:cardElevation="4dp"
-        app:strokeColor="#33FFFFFF"
-        app:strokeWidth="1dp"
+        app:strokeWidth="0dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackground"
         app:layout_constraintTop_toBottomOf="@id/settings_title">
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -35,47 +38,58 @@
             android:layout_height="wrap_content"
             android:padding="20dp">
 
-            <ImageView
+            <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/profile_icon"
                 android:layout_width="60dp"
                 android:layout_height="60dp"
-                android:src="@android:drawable/ic_menu_myplaces"
-                app:tint="#00D4FF"
+                android:scaleType="centerCrop"
+                android:src="@android:drawable/ic_menu_gallery"
+                app:tint="@color/accent_blue"
+                app:shapeAppearanceOverlay="@style/CircleImage"
+                app:strokeWidth="2dp"
+                app:strokeColor="@color/accent_blue"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintBottom_toBottomOf="parent"/>
 
             <TextView
                 android:id="@+id/user_name"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="16dp"
-                android:text="Mark Daniel"
-                android:textColor="#FFFFFF"
+                android:text="Guest User"
+                android:textColor="@color/text_main"
                 android:textSize="20sp"
                 android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@id/profile_icon"
-                app:layout_constraintTop_toTopOf="parent" />
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toTopOf="@id/user_account_type"
+                app:layout_constraintVertical_chainStyle="packed"/>
 
             <TextView
-                android:id="@+id/user_course"
+                android:id="@+id/user_account_type"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="BSIT - CPSU"
-                android:textColor="#B0BCC7"
-                app:layout_constraintStart_toEndOf="@id/profile_icon"
+                android:text="Tap to edit profile"
+                android:textColor="@color/accent_blue"
+                android:textSize="13sp"
+                app:layout_constraintStart_toStartOf="@id/user_name"
                 app:layout_constraintTop_toBottomOf="@id/user_name"
-                android:layout_marginStart="16dp"/>
+                app:layout_constraintBottom_toBottomOf="parent"/>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </com.google.android.material.card.MaterialCardView>
 
+    <!-- Preferences Section -->
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        app:cardBackgroundColor="#1B2B48"
-        app:cardCornerRadius="16dp"
+        android:layout_marginTop="20dp"
+        app:cardBackgroundColor="@color/card_bg"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="2dp"
+        app:strokeWidth="0dp"
         app:layout_constraintTop_toBottomOf="@id/profile_card">
 
         <LinearLayout
@@ -84,42 +98,50 @@
             android:orientation="vertical"
             android:padding="8dp">
 
+            <!-- Dark Mode Toggle -->
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:padding="12dp">
+                android:padding="16dp">
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Enable Notifications"
-                    android:textColor="#FFFFFF" />
+                    android:text="Dark Mode"
+                    android:textColor="@color/text_main"
+                    android:textSize="16sp" />
                 <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/switch_dark_mode"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignParentEnd="true"
-                    android:checked="true" />
+                    app:thumbTint="@color/accent_blue"
+                    app:trackTint="@color/accent_blue" />
             </RelativeLayout>
 
             <View
                 android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="#33FFFFFF" />
+                android:layout_height="0.5dp"
+                android:background="#3394A3B8"
+                android:layout_marginHorizontal="16dp"/>
 
+            <!-- Notification Toggle -->
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:padding="12dp">
+                android:padding="16dp">
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="About TaskFlow Pro"
-                    android:textColor="#FFFFFF" />
-                <TextView
+                    android:text="Push Notifications"
+                    android:textColor="@color/text_main"
+                    android:textSize="16sp" />
+                <androidx.appcompat.widget.SwitchCompat
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignParentEnd="true"
-                    android:text="v1.0.0"
-                    android:textColor="#00D4FF" />
+                    android:checked="true"
+                    app:thumbTint="@color/accent_blue"
+                    app:trackTint="@color/accent_blue" />
             </RelativeLayout>
 
         </LinearLayout>

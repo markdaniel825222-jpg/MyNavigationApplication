@@ -1,4 +1,3 @@
-<?xml version="1.0" encoding="utf-8"?>
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -8,23 +7,26 @@
     <fragment
         android:id="@+id/nav_home"
         android:name="com.example.mynavigationapplication.ui.home.HomeFragment"
-        android:label="All Tasks"
+        android:label="Home"
         tools:layout="@layout/fragment_home" />
 
+    <!-- CHANGE THIS ID TO nav_pending -->
     <fragment
-        android:id="@+id/nav_gallery"
-        android:name="com.example.mynavigationapplication.ui.gallery.GalleryFragment"
-        android:label="Completed"
-        tools:layout="@layout/fragment_gallery" />
+        android:id="@+id/nav_pending"
+        android:name="com.example.mynavigationapplication.ui.pending.PendingFragment"
+        android:label="To-Do"
+        tools:layout="@layout/fragment_pending" />
 
     <fragment
-        android:id="@+id/nav_slideshow"
-        android:name="com.example.mynavigationapplication.ui.slideshow.SlideshowFragment"
-        android:label="Pending"
-        tools:layout="@layout/fragment_slideshow" />
+        android:id="@+id/nav_completed"
+        android:name="com.example.mynavigationapplication.ui.completed.CompletedFragment"
+        android:label="Done"
+        tools:layout="@layout/fragment_completed" />
+
     <fragment
         android:id="@+id/nav_settings"
         android:name="com.example.mynavigationapplication.ui.settings.SettingsFragment"
         android:label="Settings"
         tools:layout="@layout/fragment_settings" />
+
 </navigation>

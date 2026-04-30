@@ -1,5 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:id="@+id/nav_home" android:title="Home" android:icon="@android:drawable/ic_menu_today"/>
-    <item android:id="@+id/nav_gallery" android:title="Add" android:icon="@android:drawable/ic_input_add"/>
-    <item android:id="@+id/nav_settings" android:title="Settings" android:icon="@android:drawable/ic_menu_manage"/>
+    <item
+        android:id="@+id/nav_home"
+        android:icon="@drawable/ic_menu_home"
+        android:title="Home" />
+    <item
+        android:id="@+id/nav_pending"
+        android:icon="@drawable/ic_menu_pending"
+        android:title="To-Do" />
+    <item
+        android:id="@+id/nav_completed"
+        android:icon="@drawable/ic_menu_gallery"
+        android:title="Done" />
+    <item
+        android:id="@+id/nav_settings"
+        android:icon="@drawable/ic_menu_settings"
+        android:title="Settings" />
 </menu>
